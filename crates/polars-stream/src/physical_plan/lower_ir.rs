@@ -45,7 +45,7 @@ use slotmap::{DenseSlotMap, SecondaryMap};
 use super::lower_expr::{build_hstack_stream, build_sort_stream};
 use super::scalar_window::is_reducible_windows;
 use super::{PhysNode, PhysNodeKey, PhysNodeKind, PhysStream};
-#[cfg(feature = "python")]
+#[cfg(any(feature = "python", feature = "io_plugin_ffi"))]
 use crate::nodes::io_sources;
 use crate::nodes::io_sources::multi_scan;
 use crate::nodes::io_sources::multi_scan::components::forbid_extra_columns::ForbidExtraColumns;
